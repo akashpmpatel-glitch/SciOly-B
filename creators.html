@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3574b6">
+<meta name="robots" content="noindex, nofollow">
+<title>Creators · Div B Study Hub</title>
+<link rel="icon" type="image/png" href="assets/laes-logo.png">
+<link rel="stylesheet" href="site.css">
+<style>
+.lockwrap{min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(ellipse at 50% 30%,#1d4f7a 0%,#0e2236 60%,#070f19 100%)}
+.lockcard{width:100%;max-width:420px;background:var(--card);color:var(--ink);border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.35);padding:28px 24px;text-align:center}
+.lockcard img{width:84px;height:84px;border-radius:50%;background:#fff;object-fit:contain;margin:0 auto 12px;display:block}
+.lockcard h1{font-size:20px;margin:0 0 4px}
+.lockcard p{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+.lockcard input{width:100%;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font-size:17px;outline:0}
+.lockcard input:focus{border-color:var(--gold)}
+.lockcard button{width:100%;height:48px;margin-top:10px;border-radius:12px;border:0;background:var(--gold);color:#15202b;font-weight:700;font-size:16px;cursor:pointer}
+.lockcard button:disabled{opacity:.6}
+.lockcard .err{color:#dc2626;font-size:14px;min-height:20px;margin-top:10px}
+.lockcard .note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.5}
+</style>
+</head>
+<body>
+
+<div class="lockwrap" id="lockwrap" hidden>
+  <form class="lockcard" id="lockform" autocomplete="off">
+    <img src="assets/laes-logo.png" alt="Louise Archer Elementary School logo">
+    <h1>Div B Study Hub</h1>
+    <p>Enter the team password to open the Creators page.</p>
+    <input id="pw" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password">
+    <button id="go" type="submit">Unlock</button>
+    <div class="err" id="err" role="alert"></div>
+    <div class="note">Built and designed by and for Louise Archer Elementary School (LAES) students only. Any other use is strictly prohibited.<br>Ask your coach or event mentor for the password.</div>
+  </form>
+</div>
+<script>
+(function(){
+  const SALT = 'HQc7XZEziR+BkpHI/y3+Tw==', IV = 'z1BdevqhQN9Zj/3R', ITERS = 250000, KEY = 'laes-b-unlock-2027', HUB = false;
+  const CT = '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';
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function decrypt(pw) {
+    const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64(SALT), iterations: ITERS, hash: 'SHA-256'}, km, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+    return new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(IV)}, key, b64(CT)));
+  }
+  function show(html) {
+    if (HUB) { try { sessionStorage.setItem('so-intro-skip-once', '1'); } catch (e) {} }
+    document.open(); document.write(html); document.close();
+  }
+  function ask() {
+    const wrap = document.getElementById('lockwrap'), pw = document.getElementById('pw'), go = document.getElementById('go'), err = document.getElementById('err');
+    wrap.hidden = false; pw.focus();
+    document.getElementById('lockform').onsubmit = async e => {
+      e.preventDefault();
+      if (!window.crypto || !crypto.subtle) { err.textContent = 'This browser cannot unlock the site. Use a current Chrome, Edge, Safari or Firefox.'; return; }
+      go.disabled = true; go.textContent = 'Unlocking…'; err.textContent = '';
+      try { const html = await decrypt(pw.value); try { sessionStorage.setItem(KEY, pw.value); } catch (x) {} show(html); }
+      catch (x) { err.textContent = 'Wrong password. Try again.'; go.disabled = false; go.textContent = 'Unlock'; pw.select(); }
+    };
+  }
+  async function start() {
+    let saved = null; try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+    if (saved) { try { show(await decrypt(saved)); return; } catch (e) { try { sessionStorage.removeItem(KEY); } catch (x) {} } }
+    ask();
+  }
+  const intro = document.getElementById('intro');
+  if (!intro) { start(); return; }
+  // Same rules as the hub: play on first open and on refresh, skip when coming back from a guide.
+  let navType = 'navigate'; try { navType = performance.getEntriesByType('navigation')[0].type; } catch (e) {}
+  let fromSite = false; try { fromSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+  if (navType === 'back_forward' || (navType !== 'reload' && fromSite)) { intro.remove(); start(); return; }
+  const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, ms = reduced ? 1200 : 5000;
+  intro.style.setProperty('--intro-ms', ms + 'ms'); document.documentElement.classList.add('intro-on');
+  let done = false;
+  const finish = () => { if (done) return; done = true; intro.classList.add('out'); document.documentElement.classList.remove('intro-on'); setTimeout(() => { intro.remove(); start(); }, 550); };
+  setTimeout(finish, ms);
+  intro.addEventListener('click', finish);
+  document.addEventListener('keydown', function k(e){ if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { finish(); document.removeEventListener('keydown', k); } });
+})();
+</script>
+</body>
+</html>
