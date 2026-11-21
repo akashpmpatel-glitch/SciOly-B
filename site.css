@@ -259,3 +259,10 @@ html.intro-on, html.intro-on body{overflow:hidden}
 @media (prefers-reduced-motion: reduce){ .intro .coin{animation:none} .intro .sheen,.intro .floor{animation:none} }
 
 .tag.lasostate{background:#fde68a;color:#7c2d12}
+/* scroll hints */
+.scrollhint{position:fixed;right:6px;z-index:90;width:30px;height:30px;border-radius:50%;background:#ffc41a;color:#15202b;border:1px solid rgba(21,32,43,.35);display:none;place-items:center;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.3);animation:shblink 2.8s ease-in-out infinite}
+.scrollhint.show{display:grid}
+.scrollhint.up{top:calc(50% - 36px)} .scrollhint.down{top:calc(50% + 6px)}
+@keyframes shblink{0%,100%{opacity:.2}50%{opacity:.95}}
+@media (prefers-reduced-motion:reduce){.scrollhint{animation:none;opacity:.7}}
+@media print{.scrollhint{display:none!important}}
