@@ -266,3 +266,113 @@ html.intro-on, html.intro-on body{overflow:hidden}
 @keyframes shblink{0%,100%{opacity:.2}50%{opacity:.95}}
 @media (prefers-reduced-motion:reduce){.scrollhint{animation:none;opacity:.7}}
 @media print{.scrollhint{display:none!important}}
+
+/* ---------- tournaments: page, front-page banner, send-off and reminder pop-up ---------- */
+.tteam{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:6px;font-size:12px;font-weight:800;margin-right:6px;flex:none}
+.tteam.tA{background:var(--blue);color:#fff} .tteam.tB{background:var(--gold);color:#15202b}
+.tchips{margin:10px 0}
+ul.trows{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.trow{display:grid;grid-template-columns:34px minmax(120px,1fr) minmax(0,1.6fr) auto;gap:6px 10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.trow .tem{font-size:20px;text-align:center}
+.trow .tnm b{display:block;font-size:14.5px;line-height:1.25}
+.trow .tnm small{color:var(--muted);font-size:12px}
+.trow .twhos{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
+.trow .twho{display:inline-flex;align-items:center}
+.trow .tact{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.trow .tact .btn{height:34px;padding:0 11px;font-size:13px;border-radius:9px}
+.tnone{color:var(--muted);font-size:14px;margin:4px 0}
+@media (max-width:640px){ .trow{grid-template-columns:30px minmax(0,1fr)} .trow .twhos,.trow .tact{grid-column:2;justify-content:flex-start} }
+
+.tbanner{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:linear-gradient(100deg,#13263d,#245a92);color:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 18px;margin:0 0 16px;border-left:6px solid var(--gold)}
+.tbanner[hidden]{display:none}
+.tbanner .tb-em{font-size:30px}
+.tbanner .tb-tx{flex:1 1 260px;min-width:0}
+.tbanner .tb-tx b{display:block;font-size:clamp(16px,1.5vw,19px);line-height:1.25}
+.tbanner .tb-tx span{font-size:14px;opacity:.92}
+.tbanner .tb-when{background:var(--gold);color:#15202b;font-weight:800;font-size:13px;border-radius:999px;padding:3px 11px;white-space:nowrap}
+.tbanner .btnrow{margin:0}
+.tbanner .btn{height:40px;font-size:14px}
+.tbanner .btn.ghost, :root .tbanner a.btn.ghost{background:rgba(255,255,255,.16);color:#fff}
+
+.tscrim{position:fixed;inset:0;background:rgba(10,15,25,.6);z-index:51;opacity:0;pointer-events:none;transition:opacity .2s}
+.tscrim.show{opacity:1;pointer-events:auto}
+.tmodal{position:fixed;z-index:52;left:50%;top:50%;width:min(720px,calc(100% - 20px));max-height:calc(100dvh - 24px);overflow-y:auto;background:var(--card);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.45);transform:translate(-50%,-46%) scale(.97);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.tmodal.show{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.tmodal .hd{position:relative;background:linear-gradient(120deg,#13263d,#3574b6);color:#fff;padding:18px 56px 16px 20px;border-radius:18px 18px 0 0;border-bottom:4px solid var(--gold)}
+.tmodal.remind .hd{background:linear-gradient(120deg,#7a2e0b,#c2410c)}
+.tmodal.remind.soon .hd{background:linear-gradient(120deg,#7f1d1d,#dc2626)}
+.tmodal .hd .x{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:18px}
+.tmodal .hd .kick{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;opacity:.9}
+.tmodal .hd h2{margin:4px 0 2px;font-size:clamp(20px,3.4vw,27px);line-height:1.15}
+.tmodal .hd p{margin:0;font-size:14px;opacity:.93}
+.tmodal .bd{padding:16px 20px 20px}
+.tmodal h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+.tcheer{background:var(--gold-soft);color:var(--ink);border-left:5px solid var(--gold);border-radius:10px;padding:12px 14px;font-size:16px;font-weight:600;line-height:1.45;margin:0}
+.tcheer small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);margin-top:4px}
+.tfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.tfacts div{background:var(--bg);border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--muted)}
+.tfacts b{display:block;color:var(--ink);font-size:15px}
+.tblock{margin-top:12px}
+.tblock > b{display:flex;align-items:baseline;gap:8px;font-size:14px;margin-bottom:5px}
+.tblock > b small{font-weight:500;color:var(--muted);font-size:12.5px}
+.tmodal .btnrow{margin-top:16px}
+.tmodal.pulse{animation:tpulse .9s ease 2}
+@keyframes tpulse{50%{box-shadow:0 0 0 10px rgba(255,196,26,.55),0 20px 60px rgba(0,0,0,.45)}}
+@media (prefers-reduced-motion:reduce){ .tmodal,.tscrim{transition:none} .tmodal.pulse{animation:none} }
+
+/* tournaments page */
+.tpage h1{font-size:clamp(26px,4vw,34px);margin:6px 0 4px}
+.tpage .lead{color:var(--muted);font-size:16px;margin:0 0 18px;max-width:90ch}
+.tcard{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin:0 0 22px;overflow:hidden}
+.tcard > .hd{background:linear-gradient(110deg,#13263d,#3574b6);color:#fff;padding:18px 20px;border-bottom:4px solid var(--gold)}
+.tcard > .hd h2{margin:0 0 4px;font-size:clamp(20px,2.6vw,26px)}
+.tcard > .hd .tdate{font-size:clamp(16px,1.8vw,19px);font-weight:700}
+.tcard > .hd .tb-when{display:inline-block;background:var(--gold);color:#15202b;font-weight:800;font-size:13px;border-radius:999px;padding:3px 11px;margin-left:8px;vertical-align:2px}
+.tcard > .hd .tnums{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tcard > .hd .tnums span{display:inline-flex;align-items:center;background:rgba(255,255,255,.14);border-radius:8px;padding:4px 10px 4px 6px;font-size:13.5px}
+.tcard > .bd{padding:14px 20px 20px}
+.tcard h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.tline{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tline div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--muted)}
+.tline div.ours{border-left:4px solid var(--blue)}
+.tline div.past{opacity:.55}
+.tline b{display:block;color:var(--ink);font-size:14.5px}
+.tsess{border-top:1px solid var(--line);padding:12px 0 4px}
+.tsess > .th{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:8px}
+.tsess > .th b{font-size:17px} .tsess > .th span{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.tsess.now > .th b::after{content:"Now";margin-left:8px;background:var(--gold);color:#15202b;font-size:11px;border-radius:6px;padding:1px 7px;vertical-align:2px}
+.tnotes{margin:0;padding-left:20px;font-size:14.5px}
+.tnotes li{margin-bottom:4px}
+.tme{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14.5px}
+.tme select{height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font:inherit}
+.tme-out{margin-top:8px}
+.tsrc{font-size:12px;color:var(--muted);margin-top:16px}
+@media print{
+  body.tpage > main{display:block !important;padding:0}
+  body.tpage .tcard{box-shadow:none;break-inside:auto} body.tpage .tcard > .hd{background:none;color:#000;border-bottom:2px solid #000;padding:0 0 6px}
+  body.tpage .tcard > .hd .tnums span,body.tpage .tcard > .hd .tb-when{background:none;color:#000}
+  body.tpage .tchips,body.tpage .tact,body.tpage .tme,body.tpage .tme-out,body.tpage .noprint{display:none !important}
+  body.tpage .tsess,body.tpage .trow{break-inside:avoid}
+}
+
+/* tournaments page: live clock, and day-at-a-glance cards that fill as their time passes */
+.tglance{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.tclock{font-size:15px;font-weight:800;letter-spacing:.02em;text-transform:none;color:var(--ink);background:var(--gold-soft);border:1px solid var(--gold);border-radius:999px;padding:3px 12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tline{--tfill:color-mix(in srgb,var(--gold) 55%,var(--card))}
+.tline div{position:relative;background:linear-gradient(90deg,var(--tfill) calc(var(--p,0) * 1%),var(--bg) calc(var(--p,0) * 1%))}
+.tline div.now{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold);color:var(--ink)}
+.tline div.done{border-color:var(--gold);color:var(--ink)}
+.tline div.past{opacity:1}
+.tline div.done::after{content:"✓";position:absolute;right:8px;top:6px;font-weight:800;font-size:14px;color:var(--ink)}
+.tline div.now::after{content:"Now";position:absolute;right:8px;top:7px;font-weight:800;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;background:var(--ink);color:var(--card);border-radius:5px;padding:1px 6px}
+@media print{ .tclock{display:none} .tline div{background:none !important} }
+/* the card that is happening now blinks slowly */
+.tline div.now{animation:tnow 2.4s ease-in-out infinite}
+@keyframes tnow{0%,100%{opacity:1;box-shadow:0 0 0 2px var(--gold),0 0 14px 2px color-mix(in srgb,var(--gold) 70%,transparent)}50%{opacity:.45;box-shadow:0 0 0 2px var(--gold)}}
+@media (prefers-reduced-motion:reduce){ .tline div.now{animation:none} }
+@media print{ .tline div.now{animation:none;opacity:1} }
+/* front page: the Eastern clock sits in the header, always visible */
+.topclock{margin-left:auto;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff;font-size:14px}
+.topclock:empty{display:none}
+.topclock + nav.links{margin-left:10px}
+@media (max-width:700px){ .topclock{font-size:13px;padding:2px 9px} }
